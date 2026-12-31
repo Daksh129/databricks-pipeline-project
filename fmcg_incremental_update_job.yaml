@@ -1,0 +1,43 @@
+resources:
+  jobs:
+    FMCG_Incremental_Update:
+      name: FMCG Incremental Update
+      tasks:
+        - task_key: dim_processing_customers
+          notebook_task:
+            notebook_path: /Workspace/Users/<your-email>/consolidated_pipeline/2_dimension_data_processing/1_customer_data_processing
+            base_parameters:
+              catalog: fmcg
+              data_source: customers
+            source: WORKSPACE
+        - task_key: dim_processing_products
+          depends_on:
+            - task_key: dim_processing_customers
+          notebook_task:
+            notebook_path: /Workspace/Users/<your-email>/consolidated_pipeline/2_dimension_data_processing/2_products_data_processing
+            base_parameters:
+              catalog: fmcg
+              data_source: products
+            source: WORKSPACE
+        - task_key: dim_processing_prices
+          depends_on:
+            - task_key: dim_processing_products
+          notebook_task:
+            notebook_path: /Workspace/Users/<your-email>/consolidated_pipeline/2_dimension_data_processing/3_pricing_data_processing
+            base_parameters:
+              catalog: fmcg
+              data_source: gross_price
+            source: WORKSPACE
+        - task_key: fact_processing_orders
+          depends_on:
+            - task_key: dim_processing_prices
+          notebook_task:
+            notebook_path: /Workspace/Users/<your-email>/consolidated_pipeline/3_fact_data_processing/2_incremental_load_fact
+            base_parameters:
+              catalog: fmcg
+              data_source: orders
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/<your-email>
