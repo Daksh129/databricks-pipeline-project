@@ -81,7 +81,6 @@ Adjust the folder names above to match your repository.
 
 - Fixing failed job runs with Repair run and reading task error messages
 - Connecting to S3 from Databricks Free Edition: the external location stayed pending, so I switched to Volumes for raw data
-- Add your own lessons here
 
 ## Future improvements
 
@@ -91,7 +90,7 @@ Adjust the folder names above to match your repository.
 
 ## Credits
 
-Add links to any course, tutorial, or dataset you used.
+https://youtu.be/U6ZUKWdfSLY?si=ckvPGWxIAoS4XhtS
 
 ## Author
 
